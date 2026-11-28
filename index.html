@@ -1,12 +1,128 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My Blog</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Notes on being here</title>
+  <meta name="description" content="An engineering student's log of projects, places, and everyday curiosity.">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    /* Apply saved theme before paint to avoid a flash */
+    try { var t = localStorage.getItem('theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+  </script>
 </head>
 <body>
-  <h1>Welcome to my blog</h1>
-  <p>Built from scratch and hosted on GitHub Pages.</p>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">Notes on being here</a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="about.html">About</a>
+      <button class="theme-toggle" type="button" id="themeToggle" aria-label="Toggle dark mode">Dark</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap wide">
+  <section class="intro">
+    <h1>Notes on being here</h1>
+    <p class="tagline">An engineering student's log of projects, places, and everyday curiosity.</p>
+    <p>Hi, I'm Don. I build small machines, wander around new cities, and take food seriously. This is where I write down what I learn along the way.</p>
+  </section>
+
+  <div class="filters" role="group" aria-label="Filter posts by category">
+    <button class="pill" type="button" data-filter="all" aria-pressed="true">All</button>
+    <button class="pill" type="button" data-filter="engineering" aria-pressed="false">Engineering</button>
+    <button class="pill" type="button" data-filter="travel" aria-pressed="false">Travel</button>
+    <button class="pill" type="button" data-filter="food" aria-pressed="false">Food</button>
+    <button class="pill" type="button" data-filter="activities" aria-pressed="false">Activities</button>
+  </div>
+
+  <ul class="post-list" id="postList">
+    <li class="card" data-category="engineering">
+      <article>
+        <div class="card-meta"><time datetime="2026-11-20">Nov 20, 2026</time><span class="tag">Engineering</span></div>
+        <h2><a href="post.html">Building a desk plant monitor with an Arduino</a></h2>
+        <p>A cheap soil sensor, a few lines of code, and a plant that finally tells me when it is thirsty.</p>
+      </article>
+    </li>
+    <li class="card" data-category="travel">
+      <article>
+        <div class="card-meta"><time datetime="2026-11-08">Nov 8, 2026</time><span class="tag">Travel</span></div>
+        <h2><a href="post.html">Two slow days in a small coastal town</a></h2>
+        <p>No itinerary, one good map, and a lot of walking along the harbour.</p>
+      </article>
+    </li>
+    <li class="card" data-category="food">
+      <article>
+        <div class="card-meta"><time datetime="2026-10-27">Oct 27, 2026</time><span class="tag">Food</span></div>
+        <h2><a href="post.html">The best bowl of soup near campus</a></h2>
+        <p>A tiny kitchen, a handwritten menu, and a broth worth crossing town for.</p>
+      </article>
+    </li>
+    <li class="card" data-category="activities">
+      <article>
+        <div class="card-meta"><time datetime="2026-10-12">Oct 12, 2026</time><span class="tag">Activities</span></div>
+        <h2><a href="post.html">Why I started running before lectures</a></h2>
+        <p>Thirty quiet minutes that changed how the rest of my day goes.</p>
+      </article>
+    </li>
+    <li class="card" data-category="engineering">
+      <article>
+        <div class="card-meta"><time datetime="2026-09-30">Sep 30, 2026</time><span class="tag">Engineering</span></div>
+        <h2><a href="post.html">What a failed PCB taught me about patience</a></h2>
+        <p>Three rounds of debugging, one missing ground pin, and a lesson in checking the datasheet.</p>
+      </article>
+    </li>
+    <li class="card" data-category="travel">
+      <article>
+        <div class="card-meta"><time datetime="2026-09-14">Sep 14, 2026</time><span class="tag">Travel</span></div>
+        <h2><a href="post.html">A night train and a city I did not plan for</a></h2>
+        <p>Notes on missing a connection and finding a better afternoon instead.</p>
+      </article>
+    </li>
+  </ul>
+  <p class="empty" id="emptyMsg" hidden>No posts in this category yet.</p>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>&copy; <span id="year">2026</span> Notes on being here. Built with plain HTML, CSS, and a little JavaScript.</p>
+  </div>
+</footer>
+
+<script>
+  /* Dark mode toggle (remembers choice) */
+  var root = document.documentElement;
+  var toggle = document.getElementById('themeToggle');
+  function syncLabel() { toggle.textContent = root.getAttribute('data-theme') === 'dark' ? 'Light' : 'Dark'; }
+  toggle.addEventListener('click', function () {
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch (e) {}
+    syncLabel();
+  });
+  syncLabel();
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  /* Category filter */
+  var pills = document.querySelectorAll('.pill');
+  var cards = document.querySelectorAll('.card');
+  var emptyMsg = document.getElementById('emptyMsg');
+  pills.forEach(function (pill) {
+    pill.addEventListener('click', function () {
+      var filter = pill.getAttribute('data-filter');
+      var shown = 0;
+      pills.forEach(function (p) { p.setAttribute('aria-pressed', p === pill ? 'true' : 'false'); });
+      cards.forEach(function (card) {
+        var match = filter === 'all' || card.getAttribute('data-category') === filter;
+        card.hidden = !match;
+        if (match) shown++;
+      });
+      emptyMsg.hidden = shown !== 0;
+    });
+  });
+</script>
 </body>
 </html>

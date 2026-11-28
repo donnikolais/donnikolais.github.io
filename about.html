@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About | Notes on being here</title>
+  <meta name="description" content="About the author of Notes on being here.">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    try { var t = localStorage.getItem('theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+  </script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">Notes on being here</a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="about.html" aria-current="page">About</a>
+      <button class="theme-toggle" type="button" id="themeToggle" aria-label="Toggle dark mode">Dark</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <article class="about">
+    <h1>About</h1>
+    <p>I'm Don, an engineering student who likes figuring out how things work and then trying to build a smaller, cheaper version of them. This blog is my running log of what I make, where I go, and what I eat along the way.</p>
+
+    <h2>What you will find here</h2>
+    <ul>
+      <li><strong>Engineering projects:</strong> circuits, code, and the mistakes that taught me the most.</li>
+      <li><strong>Travel and places:</strong> slow trips, small towns, and good walks.</li>
+      <li><strong>Food:</strong> favorite meals, hidden kitchens, and things I try to cook myself.</li>
+      <li><strong>Everyday activities:</strong> habits, routines, and small experiments in daily life.</li>
+    </ul>
+
+    <h2>Why I write</h2>
+    <p>Writing things down helps me remember them, and it makes me understand them better. If something here helps you with your own project or your next trip, even better.</p>
+
+    <h2>Say hello</h2>
+    <p>You can reach me at <a href="mailto:hello@example.com">hello@example.com</a>, or find the source of this site on <a href="https://github.com/donnikolais">GitHub</a>.</p>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>&copy; <span id="year">2026</span> Notes on being here. Built with plain HTML, CSS, and a little JavaScript.</p>
+  </div>
+</footer>
+
+<script>
+  var root = document.documentElement;
+  var toggle = document.getElementById('themeToggle');
+  function syncLabel() { toggle.textContent = root.getAttribute('data-theme') === 'dark' ? 'Light' : 'Dark'; }
+  toggle.addEventListener('click', function () {
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch (e) {}
+    syncLabel();
+  });
+  syncLabel();
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>

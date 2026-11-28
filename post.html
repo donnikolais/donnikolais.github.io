@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Building a desk plant monitor with an Arduino | Notes on being here</title>
+  <meta name="description" content="A cheap soil sensor, a few lines of code, and a plant that tells me when it is thirsty.">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    try { var t = localStorage.getItem('theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+  </script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">Notes on being here</a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <button class="theme-toggle" type="button" id="themeToggle" aria-label="Toggle dark mode">Dark</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p><a class="back" href="index.html">&larr; All posts</a></p>
+
+  <!-- POST TEMPLATE: duplicate this file for each new post and edit the content -->
+  <article>
+    <header class="post-head">
+      <div class="card-meta"><time datetime="2026-11-20">Nov 20, 2026</time><span class="tag">Engineering</span></div>
+      <h1>Building a desk plant monitor with an Arduino</h1>
+      <p class="tagline">A cheap soil sensor, a few lines of code, and a plant that finally tells me when it is thirsty.</p>
+    </header>
+
+    <div class="post-body">
+      <p>My desk plant has survived three semesters mostly out of stubbornness. This weekend I decided to give it a voice, using parts I already had in a drawer.</p>
+
+      <h2>The setup</h2>
+      <p>The circuit is tiny: a capacitive soil moisture sensor on analog pin <code>A0</code> and an LED on pin <code>13</code> that turns on when the soil is too dry.</p>
+
+      <!-- Large photo with caption. Replace the .photo div with:
+           <img src="images/your-photo.jpg" alt="Describe the photo" loading="lazy"> -->
+      <figure class="wide">
+        <div class="photo" role="img" aria-label="Photo placeholder: breadboard wired to a plant pot">Photo: breadboard and sensor</div>
+        <figcaption>The whole build on my desk: one board, one sensor, and a very patient plant.</figcaption>
+      </figure>
+
+      <h2>The code</h2>
+      <p>The sketch reads the sensor once a second and compares it with a threshold I found by testing dry and wet soil.</p>
+
+      <div class="code-block">
+        <button class="copy-btn" type="button">Copy Code</button>
+<pre><code>const int SENSOR_PIN = A0;
+const int LED_PIN = 13;
+const int DRY_THRESHOLD = 520;  // higher = drier
+
+void setup() {
+  pinMode(LED_PIN, OUTPUT);
+  Serial.begin(9600);
+}
+
+void loop() {
+  int moisture = analogRead(SENSOR_PIN);
+  Serial.println(moisture);
+  digitalWrite(LED_PIN, moisture &gt; DRY_THRESHOLD ? HIGH : LOW);
+  delay(1000);
+}</code></pre>
+      </div>
+
+      <p>Calibration took longer than the code. I measured the sensor in dry air, in a glass of water, and in the pot, then picked a value between the last two.</p>
+
+      <h2>A walk to celebrate</h2>
+      <p>Once it worked, I took the evening off and walked down to the river for dinner.</p>
+
+      <figure>
+        <div class="photo" role="img" aria-label="Photo placeholder: dinner by the river">Photo: dinner by the river</div>
+        <figcaption>Grilled fish and a very good view. Some projects deserve a proper celebration.</figcaption>
+      </figure>
+
+      <p>Next, I want to log the readings over a week and see how often the plant really needs water.</p>
+    </div>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>&copy; <span id="year">2026</span> Notes on being here. Built with plain HTML, CSS, and a little JavaScript.</p>
+  </div>
+</footer>
+
+<script>
+  /* Dark mode toggle */
+  var root = document.documentElement;
+  var toggle = document.getElementById('themeToggle');
+  function syncLabel() { toggle.textContent = root.getAttribute('data-theme') === 'dark' ? 'Light' : 'Dark'; }
+  toggle.addEventListener('click', function () {
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch (e) {}
+    syncLabel();
+  });
+  syncLabel();
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  /* Copy Code buttons */
+  document.querySelectorAll('.copy-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var text = btn.parentElement.querySelector('code').innerText;
+      function done() {
+        btn.textContent = 'Copied!';
+        setTimeout(function () { btn.textContent = 'Copy Code'; }, 1800);
+      }
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(done);
+      } else {
+        /* Fallback for non-secure contexts */
+        var ta = document.createElement('textarea');
+        ta.value = text; document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); done(); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+    });
+  });
+</script>
+</body>
+</html>
